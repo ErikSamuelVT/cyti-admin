@@ -13,7 +13,7 @@ export default function SelectElement({
   return (
     <FormControl fullWidth>
       <InputLabel id={id}>{label}</InputLabel>
-      <Select labelId={id} name={name} value={value} label={label} onChange={onChange} required>
+      <Select labelId={id} name={name} value={value} label={label} onChange={onChange}>
         {elements.map((element, index) => (
           <MenuItem key={index} value={element}>
             {element}
