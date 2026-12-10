@@ -1,10 +1,10 @@
 'use client';
-import { Box, Button, SelectChangeEvent } from '@mui/material';
+import { Box, Button } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import dayjs from 'dayjs';
 import { useState } from 'react';
 
-import { operators } from '@/app/lib/constants';
+import { destinations, operators } from '@/app/lib/constants';
 import { filterByDateRange } from '@/app/lib/dateUtils';
 import { useFilterStore } from '@/app/store/filterStore';
 import { useLogStore } from '@/app/store/logStore';
@@ -27,15 +27,25 @@ export default function FilterForm({
   const { records } = useLogStore();
   const { addFilter } = useFilterStore();
   const [operator, setOperator] = useState<string>('');
+  const [destination, setDestination] = useState<string>('');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (operator === '') {
       const filteredRecords = filterByDateRange(records, startDate, endDate);
       addFilter(filteredRecords);
-    } else {
+    }
+
+    if (operator !== '') {
       const filteredRecords = filterByDateRange(records, startDate, endDate).filter(
         (record) => record.operator === operator,
+      );
+      addFilter(filteredRecords);
+    }
+
+    if (operator !== '' && destination !== '') {
+      const filteredRecords = filterByDateRange(records, startDate, endDate).filter(
+        (record) => record.operator === operator && record.destiny === destination,
       );
       addFilter(filteredRecords);
     }
@@ -45,6 +55,7 @@ export default function FilterForm({
     setStartDate('');
     setEndDate('');
     setOperator('');
+    setDestination('');
     addFilter([]);
   };
 
@@ -70,6 +81,14 @@ export default function FilterForm({
           value={operator}
           onChange={(e) => setOperator(e.target.value)}
           elements={operators}
+        />
+        <SelectElement
+          id="destination"
+          name="destination"
+          label="Destino"
+          value={destination}
+          onChange={(e) => setDestination(e.target.value)}
+          elements={destinations}
         />
         <Button variant="contained" type="submit">
           Filtrar
